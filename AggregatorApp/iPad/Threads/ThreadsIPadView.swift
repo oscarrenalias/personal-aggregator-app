@@ -35,6 +35,9 @@ struct ThreadsIPadView: View {
                         .navigationDestination(for: Int.self) { threadId in
                             ThreadDetailView(threadId: threadId)
                         }
+                        .navigationDestination(for: ThreadArticleRef.self) { ref in
+                            ArticleDetailView(articleId: ref.articleId)
+                        }
                 }
             } else {
                 listBody

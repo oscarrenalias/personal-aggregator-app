@@ -82,6 +82,12 @@ struct ThreadsView: View {
                 case .article(let id): ArticleDetailView(articleId: id)
                 }
             }
+            // Registered here rather than in ThreadDetailView: that view renders
+            // inside ThreadPagerView's LazyHStack, and a navigationDestination
+            // inside a lazy container is not registered with the stack.
+            .navigationDestination(for: ThreadArticleRef.self) { ref in
+                ArticleDetailView(articleId: ref.articleId)
+            }
         }
         .task {
             guard credentialsStore.isConfigured, loadGate.shouldLoad() else { return }

@@ -78,6 +78,9 @@ struct AppRootIPad: View {
         @Bindable var nav = navigationModel
         return NavigationStack(path: $nav.detailPath) {
             landscapeDetailRoot
+                .navigationDestination(for: ThreadArticleRef.self) { ref in
+                    ArticleDetailView(articleId: ref.articleId)
+                }
         }
         // Suppress the NavigationSplitView's outer detail-column glass nav bar;
         // the inner NavigationStack provides its own bar that adapts correctly

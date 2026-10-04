@@ -61,9 +61,10 @@ struct ThreadDetailView: View {
         // hero in the content. A redundant inline title would also render black
         // over the hero image, which reads poorly.
         .navigationBarTitleDisplayMode(.inline)
-        .navigationDestination(for: ThreadArticleRef.self) { ref in
-            ArticleDetailView(articleId: ref.articleId)
-        }
+        // The ThreadArticleRef destination is registered by each enclosing
+        // NavigationStack, not here: on iPhone this view renders inside
+        // ThreadPagerView's LazyHStack, and navigationDestination declared in a
+        // lazy container is not registered, which silently breaks the push.
         .task {
             await loadInitial()
         }
