@@ -87,10 +87,7 @@ struct ArticleContentView: View {
                 .padding(.vertical)
             }
         }
-        // iOS 26 blurs the scroll view's top edge to keep content legible under
-        // the bar. In the iPad split view that reads as a translucent band over
-        // the hero, so suppress it there. iPhone keeps the system default.
-        .scrollEdgeEffectHidden(UIDevice.current.userInterfaceIdiom == .pad, for: .top)
+        .hidesTopScrollEdgeEffectOnIPad()
     }
 
     @ViewBuilder
@@ -112,6 +109,25 @@ struct ArticleContentView: View {
         let date = DateDisplay.relative(article.feedPublishedAt)
         if !date.isEmpty { parts.append(date) }
         return parts.joined(separator: " · ")
+    }
+}
+
+// MARK: - Scroll edge effect
+
+extension View {
+    /// Suppresses iOS 26's top scroll-edge blur, on iPad only.
+    ///
+    /// Must branch rather than pass a Bool: `scrollEdgeEffectHidden(false, ...)`
+    /// still attaches the modifier and pins the effect to visible, instead of
+    /// leaving it adaptive. iPhone has to receive no modifier at all, otherwise
+    /// a translucent bar appears at the top of the reader.
+    @ViewBuilder
+    func hidesTopScrollEdgeEffectOnIPad() -> some View {
+        if UIDevice.current.userInterfaceIdiom == .pad {
+            scrollEdgeEffectHidden(true, for: .top)
+        } else {
+            self
+        }
     }
 }
 
