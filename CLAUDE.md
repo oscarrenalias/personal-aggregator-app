@@ -14,7 +14,7 @@ Full API contract: `docs/API.md` and `docs/openapi.json` in
 - `AggregatorAppTests/` — Unit test target (XCTest).
 - `specs/` — spec-driven development workflow. Three lifecycle folders
   (`drafts/`, `planned/`, `done/`). Managed exclusively via the
-  `skill-spec-management` skill at `.claude/skills/skill-spec-management/spec.py`
+  `takt spec` (see the `skill-spec-management` skill)
   — never `mv` spec files between folders or hand-edit frontmatter.
 - `.takt/` — takt orchestration state (beads, worktrees, telemetry).
 
@@ -59,9 +59,10 @@ an API error.
 - **Never skip git hooks** (`--no-verify`, `--no-gpg-sign`) unless the
   user explicitly asks. If a pre-commit hook fails, fix the underlying
   issue and create a new commit (don't `--amend` a failed-hook commit).
-- **Spec lifecycle via spec.py only.** `python3 .claude/skills/skill-spec-management/spec.py
-  {create,list,show,set status,set feature-root,...}`. The skill enforces
-  filesystem layout matching the `status` frontmatter field.
+- **Spec lifecycle via `takt spec` only.** `takt spec
+  {create,list,show,search,set status,set feature-root,validate,...}`. It enforces
+  filesystem layout matching the `status` frontmatter field. Search specs and
+  ADRs with `takt spec search` / `takt adr search`.
 
 ## UI conventions
 
